@@ -5,10 +5,15 @@ We propose that you use the Windows Credential manager instead, which has a secu
 ### Setup ###
 Open your control panel, and open the Credential Manager.
 
+1. Select **Windows Credentials**
+2. Add a new **Generic** credential
 ![](Images/credman1.png)
 
-Select **Windows Credentials**
+There are two approaches you can use:
 
-Add a new **Generic** credential
+#### URL based approach ####
 
-Connect-SPOnline –Url https://yoursite.sharepoint.com –Credentials yourlabel
+1. Enter the URL of your site you want to setup a credential for. You can use just your full tenant address (e.g. "https://yourtenant.sharepoint.com", or you can be more specific by entering a more complete URL, alike "https://yourtenant.sharepoint.com/sites/yoursite" or only create a credential for that site.
+2. Enter the username and password to use for that url
+
+![](Images/credman2.png)
