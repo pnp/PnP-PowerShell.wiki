@@ -17,3 +17,21 @@ There are two approaches you can use:
 2. Enter the username and password to use for that url
 
 ![](Images/credman2.png)
+
+From that moment you can simply use the Connect-PnPOnline cmdlet to connect to your site as follows:
+
+```powershell
+Connect-PnPOnline -Url https://yourtenant.sharepoint.com
+```
+
+You will not be prompted for credentials.
+
+You can mix and match the credential manager entries to use specific credentials for other sites.
+
+#### Label approach ####
+
+Instead of entering a URL you can also enter -any- label in the URL field. From that moment you can can use the Connect-PnPOnline cmdlet as follows:
+
+```powershell
+Connect-PnPOnline -Url https://yourtenant.sharepoint.com -Credentials YourLabel
+```
