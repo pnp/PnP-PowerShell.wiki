@@ -2,7 +2,7 @@ In those situation where you don't want to be prompted for a username and passwo
 
 We propose that you use the Windows Credential manager instead, which has a secure and managable storage concept that the PnP PowerShell cmdlets can use.
 
-### Setup ###
+## Setup ##
 Open your control panel, and open the Credential Manager.
 
 1. Select **Windows Credentials**
@@ -11,7 +11,7 @@ Open your control panel, and open the Credential Manager.
 
 There are two approaches you can use:
 
-#### URL based approach ####
+### URL based approach ###
 
 1. Enter the URL of your site you want to setup a credential for. You can use just your full tenant address (e.g. "https://yourtenant.sharepoint.com", or you can be more specific by entering a more complete URL, alike "https://yourtenant.sharepoint.com/sites/yoursite" or only create a credential for that site.
 2. Enter the username and password to use for that url
@@ -28,7 +28,7 @@ You will not be prompted for credentials.
 
 You can mix and match the credential manager entries to use specific credentials for other sites.
 
-#### Label approach ####
+### Label approach ###
 
 Instead of entering a URL you can also enter -any- label in the URL field. From that moment you can can use the Connect-PnPOnline cmdlet as follows:
 
