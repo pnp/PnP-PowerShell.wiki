@@ -5,7 +5,7 @@ We propose that you use the Windows Credential manager instead, which has a secu
 ### Setup ###
 Open your control panel, and open the Credential Manager.
 
-![](https://camo.githubusercontent.com/83a1af313387f40eac422d50f713c7e7808ed452/687474703a2f2f692e696d6775722e636f6d2f364e694d61464c2e706e67)
+![](Images/credman1.png)
 
 Select **Windows Credentials**
 
