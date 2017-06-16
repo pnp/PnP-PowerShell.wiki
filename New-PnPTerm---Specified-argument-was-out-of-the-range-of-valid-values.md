@@ -1,7 +1,9 @@
 ## Missing LCID Error Message
 The [New-PnPTerm](https://github.com/SharePoint/PnP-PowerShell/blob/master/Documentation/NewPnPTerm.md) example states that the LCID is not required.
 
-` New-PnPTerm -TermSet "Departments" -TermGroup "Corporate" -Name "Finance"`
+```powershell
+New-PnPTerm -TermSet "Departments" -TermGroup "Corporate" -Name "Finance"`
+```
 
 Without adding the LCID, however, I would get the following error:
 
@@ -10,13 +12,17 @@ Without adding the LCID, however, I would get the following error:
 
 By adding a LCID of 1033 the term would be successfully added to my term store.
 
-`New-PnPTerm -TermSet "Departments" -TermGroup "Corporate" -Name "Finance" -LCID "1033"`
-
+```powershell
+New-PnPTerm -TermSet "Departments" -TermGroup "Corporate" -Name "Finance" -LCID "1033"`
+```
 
 ## Incorrect TermGroup Name Error Message
-Additionally when you incorrectly place the TermGroup in the TermSet field you get the following error message
 
-`New-PnPTerm -TermSet "Corporate" -TermGroup "Departments" -Name "Finance"`
+```powershell
+New-PnPTerm -TermSet "Corporate" -TermGroup "Departments" -Name "Finance"`
+```
+
+Additionally when you incorrectly place the TermGroup in the TermSet field you get the following error message
 
 > New-PnPTerm : Specified argument was out of the range of valid values. <br />
 > Parameter name: index`
