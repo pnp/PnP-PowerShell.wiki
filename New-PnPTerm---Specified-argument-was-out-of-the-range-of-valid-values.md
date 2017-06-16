@@ -19,7 +19,7 @@ New-PnPTerm -TermSet "Departments" -TermGroup "Corporate" -Name "Finance" -LCID 
 ## Incorrect TermGroup Name Error Message
 
 ```powershell
-New-PnPTerm -TermSet "Corporate" -TermGroup "Departments" -Name "Finance"`
+New-PnPTerm -TermSet "Corporate" -TermGroup "Departments" -Name "Finance" -LCID "1033"`
 ```
 
 Additionally when you incorrectly place the TermGroup in the TermSet field you get the following error message
