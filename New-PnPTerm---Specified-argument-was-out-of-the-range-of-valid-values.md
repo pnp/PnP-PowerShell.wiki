@@ -10,7 +10,7 @@ Without adding the LCID, however, I would get the following error:
 > New-PnPTerm : Specified argument was out of the range of valid values. <br>
 > Parameter name: lcid
 
-By adding a LCID of 1033 the term would be successfully added to my term store.
+By adding a LCID of 1033 the term is successfully added to the term store.
 
 ```powershell
 New-PnPTerm -TermSet "Departments" -TermGroup "Corporate" -Name "Finance" -LCID "1033"`
