@@ -19,3 +19,10 @@ In your scripts leveraging PnP PowerShell, before calling any command related to
 ```
 Import-Module SharePointPnPPowerShellOnline -Scope "Local"
 ```
+# Uninstalling PnP PowerShell
+_Note: this step is optional if you are using the VSTS Hosted Agent and is only provided to people using custom agents on which they do not want to / can not install PnP PowerShell globally_  
+To avoid conflicts if your scripts require a specific version of PnP PowerShell, it is a good practice to cleanup after your build/release is done.  
+In order to do so simply add another PowerShell task and in the inline script section copy the script bellow.
+```
+get-installedmodule SharePointPnPPowerShellOnline | ? {$_.InstalledLocation -like "*"+$home+"*"} | Uninstall-Module  -Force
+```
