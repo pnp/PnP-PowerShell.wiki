@@ -22,7 +22,8 @@ Then we will create a for each loop that will create a variable called $name to 
 ```Powershell
 foreach($name in $sites) {
 ```
-Here is where the nuts and bolts of the SharePoint PnP PowerShell come in. 
+Here is where the nuts and bolts of the SharePoint PnP PowerShell come in.
+ 
 We connect to the PnPOnline and add our -Url with our previously created variable $tenantUrl then add the previously created $name variable to sites/$name and our Get-Credentials $Cred variable which logs us in to the SharePoint Online.
 ```Powershell
 Connect-PnPOnline -Url $tenantUrl/sites/$name -Credentials $cred 
