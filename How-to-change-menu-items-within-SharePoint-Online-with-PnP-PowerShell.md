@@ -1,10 +1,13 @@
-Changing menu navigation items within SharePoint sites is a tedious manual step, it can take a long time to update the menu items throughout numerous sites. This is where PnP PowerShell comes in to make your life/ work easy. 
+**Introduction**
+Changing menu navigation items within SharePoint sites is a tedious manual step, it can take a long time to update the menu items throughout numerous sites. This is where PnP PowerShell comes in to make your life/ work easy.
 
-PnP Powershell Overview 
+This tutorial will show you how to remove/add a new menu item to multiple SharePoint sites using the power of PnP PowerShell cmdlets.
+
+**PnP Powershell Overview **
 SharePoint Patterns and Practices (PnP) contains a library of PowerShell commands (PnP PowerShell) that allows you to perform complex provisioning and artifact management actions towards SharePoint. The commands use CSOM and can work against both SharePoint Online as SharePoint On-Premises.
 https://github.com/SharePoint/PnP-PowerShell/blob/master/Documentation/readme.md 
 
-In this article we will demonstrate how to remove and then add a new menu item to multiple sites using the power of PnP PowerShell cmdlets.
+**The fun begins**
 
 First, we need to connect to the tenant of your current web
 ```Powershell
@@ -22,9 +25,8 @@ Then we will create a for each loop that will create a variable called $name to 
 ```Powershell
 foreach($name in $sites) {
 ```
-Here is where the nuts and bolts of the SharePoint PnP PowerShell come in.
- 
-We connect to the PnPOnline and add our -Url with our previously created variable $tenantUrl then add the previously created $name variable to sites/$name and our Get-Credentials $Cred variable which logs us in to the SharePoint Online.
+Here is where the nuts and bolts of the SharePoint PnP PowerShell come in. 
+We connect to the PnPOnline and add our -Url with our previously created variable $tenantUrl then concat the previously created $name variable to sites/$name then our Get-Credentials $Cred variable which logs us in to the SharePoint Online.
 ```Powershell
 Connect-PnPOnline -Url $tenantUrl/sites/$name -Credentials $cred 
 ```
@@ -47,7 +49,7 @@ $cred = Get-Credential
 $sites = "volvo", "ford", "opel", "lada", 
 foreach($name in $sites) {
 
-    Connect-PnPOnline -Url $tenantUrl/sites/$name -Credentials $cred 
+    Connect-PnPOnline -Url $tenantUrl/sites/mycar-$name -Credentials $cred 
     Remove-PnPNavigationNode -Location QuickLaunch -Title "My old Cars" -Force 
     Add-PnPNavigationNode -Location QuickLaunch -Title “My New Cars” -Url 'SitePages/MyNewCars.aspx' 
 }
