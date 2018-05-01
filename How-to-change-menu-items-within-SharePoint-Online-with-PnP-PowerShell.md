@@ -3,7 +3,7 @@ Changing menu navigation items within SharePoint sites is a tedious manual step,
 
 This tutorial will show you how to remove/add a new menu item to multiple SharePoint sites using the power of PnP PowerShell cmdlets.
 
-**PnP Powershell Overview **
+**PnP Powershell Overview**
 SharePoint Patterns and Practices (PnP) contains a library of PowerShell commands (PnP PowerShell) that allows you to perform complex provisioning and artifact management actions towards SharePoint. The commands use CSOM and can work against both SharePoint Online as SharePoint On-Premises.
 https://github.com/SharePoint/PnP-PowerShell/blob/master/Documentation/readme.md 
 
