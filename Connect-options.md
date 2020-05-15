@@ -38,12 +38,12 @@ One of the easiest methods to use. Will log you in interactively by showing a br
 
 | Platform | Supported |
 |---|---|
-| SharePoint Online | X |
-| SharePoint 2013 |  |
-| SharePoint 2016 |  |
-| SharePoint 2019 |  |
-| Microsoft Graph API |  |
-| Office 365 Management API |  |
+| SharePoint Online | Yes |
+| SharePoint 2013 | No |
+| SharePoint 2016 | No |
+| SharePoint 2019 | No |
+| Microsoft Graph API | No |
+| Office 365 Management API | No |
 
 ### Usage sample
 
