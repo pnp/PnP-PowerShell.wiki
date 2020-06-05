@@ -1,5 +1,14 @@
 Various PnP PowerShell cmdlets support providing a locale ID (LCID) to specify a language. The following LCIDs can be used with SharePoint Online. For SharePoint Server on-premises, the supported languages depend on the [language packs which are installed on the SharePoint farm](https://docs.microsoft.com/sharepoint/install/install-or-uninstall-language-packs-0).
 
+## Check which languages are available in SharePoint
+
+To see which languages are available on a SharePoint environment, you can run:
+
+```PowerShell
+(Get-PnPWeb -Includes RegionalSettings.InstalledLanguages).RegionalSettings.InstalledLanguages
+```
+## Overview of supported languages in SharePoint Online
+
 | Language | LCID name | LCID number | Locale |
 | ------------- | ------------- | ------------- | ------------- |
 | Arabic | ar-sa | 1025 | Arabic - Saudi Arabia |
@@ -40,6 +49,8 @@ Various PnP PowerShell cmdlets support providing a locale ID (LCID) to specify a
 | Portugese-Portugal | pt-pt | 2070 | Portugese-Portugal |
 | Romanian | ro-ro | 1048 | Romanian |
 | Russian | ru-ru | 1049 | Russian |
+| Serbian (Cyrillic, Serbia) | sr-Cyrl-RS | 10266 | Serbian Cyrillic |
+| Serbian (Latin) | sr-Latn-CS | 2074 | Serbian Latin |
 | Sloviak | sk-sk | 1051 | Slovak |
 | Slovenian | sl-si | 1060 | Slovenian |
 | Spanish | es-es | 3082 | Spanish - Spain |
