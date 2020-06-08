@@ -5,7 +5,7 @@ Various PnP PowerShell cmdlets support providing a locale ID (LCID) to specify a
 To see which languages are available on a SharePoint environment, you can run:
 
 ```PowerShell
-(Get-PnPWeb -Includes RegionalSettings.InstalledLanguages).RegionalSettings.InstalledLanguages
+Get-PnPAvailableLanguage
 ```
 ## Overview of supported languages in SharePoint Online
 
