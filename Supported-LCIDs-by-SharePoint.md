@@ -62,11 +62,6 @@ Get-PnPAvailableLanguage
 | Welsh | cy-gb | 1106 | Welsh |
 
 ### References
-Microsoft Support article on supported languages in SharePoint:
-https://support.office.com/article/languages-supported-by-sharepoint-dfbf3652-2902-4809-be21-9080b6512fff
-
-Overview of LCIDs supported by Microsoft in general:
-https://docs.microsoft.com/openspecs/office_standards/ms-oe376/6c085406-a698-4e12-9d4d-c3b0ee3dbc4a
-
-Installing language packs on an on-premises SharePoint Server farm:
-https://docs.microsoft.com/sharepoint/install/install-or-uninstall-language-packs-0
+- [Microsoft Support article on supported languages in SharePoint](https://support.office.com/article/languages-supported-by-sharepoint-dfbf3652-2902-4809-be21-9080b6512fff)
+- [Overview of LCIDs supported by Microsoft in general](https://docs.microsoft.com/openspecs/office_standards/ms-oe376/6c085406-a698-4e12-9d4d-c3b0ee3dbc4a)
+- [Installing language packs on an on-premises SharePoint Server farm](https://docs.microsoft.com/sharepoint/install/install-or-uninstall-language-packs-0)
