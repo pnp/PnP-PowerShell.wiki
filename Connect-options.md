@@ -22,8 +22,8 @@ PnP PowerShell offers many ways to connect to an environment. This page provides
 | Connect using credentials from the Windows Credential Store | X | | |
 | Connect by providing an access token | | | X** | X** |
 | Connect using a High Trust with a PFX certificate |  | X | | |
-| Connect through ADFS using credentials | ? | ?  | | |
-| Connect through ADFS using a certificate | ? | ?  | | |
+| Connect through ADFS using credentials | X | ?  | | |
+| Connect through ADFS using a certificate | X | ?  | | |
 | Connect using Forms Authentication | | ? | | |
 
 `*` = depends on the scopes you provide
