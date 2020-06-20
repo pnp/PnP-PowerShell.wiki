@@ -8,6 +8,7 @@ PnP PowerShell offers many ways to connect to an environment. This page provides
 | --- | --- |--- |--- |--- |
 | [Connect interactively using WebLogin supporting MFA](#connect-interactively-using-weblogin-supporting-mfa) | X |  |  |   |
 | [Connect interactively using scopes](#connect-interactively-using-scopes) | | | X* | X* |
+| [Connect using scopes and credentials](#connect-using-scopes-and-credentials) | | | X* | X* |
 | [Connect using a ClientId and certificate from the Windows Certificate Management store](#connect-using-a-clientid-and-certificate-from-the-windows-certificate-management-store) | X |  | X |  X  |
 | [Connecting using a ClientId and PFX certificate stored on your local machine](#connecting-using-a-clientid-and-pfx-certificate-stored-on-your-local-machine) | X |  | X  | X |
 | Connecting using a ClientId and PEM certificate provided as a string | X |  | X  | X |
@@ -53,7 +54,7 @@ Connect-PnPOnline -Url https://tenant.sharepoint.com -UseWebLogin
 
 ## Connect interactively using scopes
 
-Allows specifying custom security scopes for [Microsoft Graph](https://docs.microsoft.com/en-us/graph/permissions-reference) and the [Microsoft Office 365 Management API](https://docs.microsoft.com/en-us/office/office-365-management-api/office-365-management-activity-api-reference#working-with-the-office-365-management-activity-api) to use to connect. It will assign these permissions to an application registration in your Azure Active Directory with the client id `bb0c5778-9d5c-41ea-a4a8-8cd417b3ab71`. Cannot be used to connect with SharePoint.
+Allows specifying custom security scopes for [Microsoft Graph](https://docs.microsoft.com/en-us/graph/permissions-reference) and the [Microsoft Office 365 Management API](https://docs.microsoft.com/en-us/office/office-365-management-api/office-365-management-activity-api-reference#working-with-the-office-365-management-activity-api) to use to connect. It will assign these permissions to an application registration in your Azure Active Directory with the client id `bb0c5778-9d5c-41ea-a4a8-8cd417b3ab71` named `PnP.PowerShell`. It will show a web browser dialog through which you can log on, so this cannot be used in an automated script execution without any user intervention. If you would like to use it in a way that doesn't require user interaction, have a look at using [Connect using scopes and credentials](#Connect-using-scopes-and-credentials). Cannot be used to connect with SharePoint.
 
 ### Supported environments
 
@@ -70,6 +71,27 @@ Allows specifying custom security scopes for [Microsoft Graph](https://docs.micr
 
 ```PowerShell
 Connect-PnPOnline -Scopes "Group.Read.All","ActivityFeed.Read"
+```
+
+## Connect using scopes and credentials
+
+Allows specifying custom security scopes for [Microsoft Graph](https://docs.microsoft.com/en-us/graph/permissions-reference) and the [Microsoft Office 365 Management API](https://docs.microsoft.com/en-us/office/office-365-management-api/office-365-management-activity-api-reference#working-with-the-office-365-management-activity-api) along with a username and password to use to connect without requiring any user interaction. This can be used in automated script executions, but does require an account without Multi Factor Authentication enabled on it. The user with who you log on with must have the permissions requested through -Scopes allowed for it in the Azure Active Directory Enterprise Application registration with the client id `bb0c5778-9d5c-41ea-a4a8-8cd417b3ab71` named `PnP.PowerShell`. Cannot be used to connect with SharePoint.
+
+### Supported environments
+
+| Platform | Supported |
+|---|---|
+| SharePoint Online | No |
+| SharePoint 2013 | No |
+| SharePoint 2016 | No |
+| SharePoint 2019 | No |
+| Microsoft Graph API | Yes |
+| Office 365 Management API | Yes |
+
+### Usage sample
+
+```PowerShell
+Connect-PnPOnline -Scopes "Group.Read.All","ActivityFeed.Read" -Credentials (New-Object System.Management.Automation.PSCredential ("johndoe@contoso.onmicrosoft.com", (ConvertTo-SecureString "password" -AsPlainText -Force)))
 ```
 
 ## Connect using a ClientId and certificate from the Windows Certificate Management store
