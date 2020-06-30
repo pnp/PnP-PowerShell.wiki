@@ -11,11 +11,15 @@ Get-Module -ListAvailable SharePointPnPPowerShellOnline | Select Version, Path |
 ```
 3. Ensure you continue in a PowerShell session which does not yet have PnP PowerShell loaded in it. If you're unsure, just open a new PowerShell window and continue in that session.
 4. Download the custom build from the issue topic and extract the files over the existing files located in the Path shown in the previous output. Note that the path contains the full path to the .psd1 file. Cut off `SharePointPnPPowerShellOnline.psd1` from this path to get to the folder where you need to extract the files from the custom build overwriting any existing files in that folder. Typically, on a Windows machine, this would be `C:\Users\<username>\Documents\WindowsPowerShell\Modules\SharePointPnPPowerShellOnline`
-5. Just to be sure that you're using the right PnP PowerShell module, run the following PowerShell line to load the PnP PowerShell module:
+5. Make sure the files do not have the block attribute set as they've been downloaded from the internet. You can unblock all of them by running the following PowerShell:
+```powershell
+Get-ChildItem | Unblock-File
+``` 
+6. Just to be sure that you're using the right PnP PowerShell module, run the following PowerShell line to load the PnP PowerShell module:
 ```powershell
 Import-Module SharePointPnPPowerShellOnline
 ```
-6. You can now execute your PnP PowerShell based cmdlets as normal and the custom build will be applied.
+7. You can now execute your PnP PowerShell based cmdlets as normal and the custom build will be applied.
 
 ### If you're a developer
 
