@@ -21,6 +21,6 @@ Import-Module SharePointPnPPowerShellOnline
 
 If you're a developer and familiar with GitHub, you can simply compile a custom build yourself. In the issue topic where your issue is being discussed, you will most often find a reference to the Pull Request (PR) in which the issue has been fixed. Click on that link to jump to that PR. At the top of the PR page you fill find something like:
 
-> <GitHub user> wants to merge <X> commits into pnp:dev from <GitHub user>:<Branchname>
+> \<GitHub user\> wants to merge \<X\> commits into pnp:dev from \<GitHub user\>:\<Branchname\>
 
 Click on the `<GitHub user>:<Branchname>` part and use the green Clone button to clone a local copy or download it. Open it in Visual Studio and build it as you normally do for PnP PowerShell and you'll have the version running which includes the fix.
