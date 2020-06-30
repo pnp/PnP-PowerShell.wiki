@@ -24,3 +24,12 @@ If you're a developer and familiar with GitHub, you can simply compile a custom 
 > \<GitHub user\> wants to merge \<X\> commits into pnp:dev from \<GitHub user\>:\<Branchname\>
 
 Click on the `<GitHub user>:<Branchname>` part and use the green Clone button to clone a local copy or download it. Open it in Visual Studio and build it as you normally do for PnP PowerShell and you'll have the version running which includes the fix.
+
+### Reverting to normal build
+
+Once you're done testing and would like to revert to the normal official PnP PowerShell release, easiest way to do so is to just reinstall the PnP PowerShell module:
+
+```powershell
+Uninstall-Module SharePointPnPPowerShellOnline
+Install-Module SharePointPnPPowerShellOnline
+```
