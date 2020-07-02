@@ -22,10 +22,10 @@ git fetch upstream
 git merge upstream/dev
 git push origin dev
 
-& "C:\Program Files (x86)\Microsoft Visual Studio\2019\Enterprise\MSBuild\Current\Bin\MSBuild.exe" .\core\OfficeDevPnP.Core.sln /p:Configuration=Debug /property:Platform="Any CPU" /t:"Clean;Rebuild"
-& "C:\Program Files (x86)\Microsoft Visual Studio\2019\Enterprise\MSBuild\Current\Bin\MSBuild.exe" .\core\OfficeDevPnP.Core.sln /p:Configuration=Debug15 /property:Platform="Any CPU" /t:"Clean;Rebuild"
-& "C:\Program Files (x86)\Microsoft Visual Studio\2019\Enterprise\MSBuild\Current\Bin\MSBuild.exe" .\core\OfficeDevPnP.Core.sln /p:Configuration=Debug16 /property:Platform="Any CPU" /t:"Clean;Rebuild"
-& "C:\Program Files (x86)\Microsoft Visual Studio\2019\Enterprise\MSBuild\Current\Bin\MSBuild.exe" .\core\OfficeDevPnP.Core.sln /p:Configuration=Debug19 /property:Platform="Any CPU" /t:"Clean;Rebuild"
+"C:\Program Files (x86)\Microsoft Visual Studio\2019\Enterprise\MSBuild\Current\Bin\MSBuild.exe" .\core\OfficeDevPnP.Core.sln /p:Configuration=Debug /property:Platform="Any CPU" /t:"Clean;Rebuild"
+"C:\Program Files (x86)\Microsoft Visual Studio\2019\Enterprise\MSBuild\Current\Bin\MSBuild.exe" .\core\OfficeDevPnP.Core.sln /p:Configuration=Debug15 /property:Platform="Any CPU" /t:"Clean;Rebuild"
+"C:\Program Files (x86)\Microsoft Visual Studio\2019\Enterprise\MSBuild\Current\Bin\MSBuild.exe" .\core\OfficeDevPnP.Core.sln /p:Configuration=Debug16 /property:Platform="Any CPU" /t:"Clean;Rebuild"
+"C:\Program Files (x86)\Microsoft Visual Studio\2019\Enterprise\MSBuild\Current\Bin\MSBuild.exe" .\core\OfficeDevPnP.Core.sln /p:Configuration=Debug19 /property:Platform="Any CPU" /t:"Clean;Rebuild"
 
 cd ../PnP-PowerShell
 
@@ -39,13 +39,14 @@ git fetch upstream
 git merge upstream/dev
 git push origin dev
 
-& "C:\Program Files (x86)\Microsoft Visual Studio\2019\Enterprise\MSBuild\Current\Bin\MSBuild.exe" .\SharePointPnP.PowerShell.sln /p:Configuration=Debug /property:Platform="Any CPU" /t:"Clean;Rebuild"
-& "C:\Program Files (x86)\Microsoft Visual Studio\2019\Enterprise\MSBuild\Current\Bin\MSBuild.exe" .\SharePointPnP.PowerShell.sln /p:Configuration=Debug15 /property:Platform="Any CPU" /t:"Clean;Rebuild"
-& "C:\Program Files (x86)\Microsoft Visual Studio\2019\Enterprise\MSBuild\Current\Bin\MSBuild.exe" .\SharePointPnP.PowerShell.sln /p:Configuration=Debug16 /property:Platform="Any CPU" /t:"Clean;Rebuild"
-& "C:\Program Files (x86)\Microsoft Visual Studio\2019\Enterprise\MSBuild\Current\Bin\MSBuild.exe" .\SharePointPnP.PowerShell.sln /p:Configuration=Debug19 /property:Platform="Any CPU" /t:"Clean;Rebuild"
+"C:\Program Files (x86)\Microsoft Visual Studio\2019\Enterprise\MSBuild\Current\Bin\MSBuild.exe" .\SharePointPnP.PowerShell.sln /p:Configuration=Debug /property:Platform="Any CPU" /t:"Clean;Rebuild"
+"C:\Program Files (x86)\Microsoft Visual Studio\2019\Enterprise\MSBuild\Current\Bin\MSBuild.exe" .\SharePointPnP.PowerShell.sln /p:Configuration=Debug15 /property:Platform="Any CPU" /t:"Clean;Rebuild"
+"C:\Program Files (x86)\Microsoft Visual Studio\2019\Enterprise\MSBuild\Current\Bin\MSBuild.exe" .\SharePointPnP.PowerShell.sln /p:Configuration=Debug16 /property:Platform="Any CPU" /t:"Clean;Rebuild"
+"C:\Program Files (x86)\Microsoft Visual Studio\2019\Enterprise\MSBuild\Current\Bin\MSBuild.exe" .\SharePointPnP.PowerShell.sln /p:Configuration=Debug19 /property:Platform="Any CPU" /t:"Clean;Rebuild"
 ```
 
 This script assumes you have Visual Studio 2019 Enterprise installed on your environment. If you're using a different Visual Studio version, refer to the following Wikipedia article to [find the right MSBuild locations](https://en.wikipedia.org/wiki/MSBuild#Versions).
+Ensure you do not have any PowerShell windows open which have the PnP PowerShell module loaded, or the build will fail.
 
 In case you already have done commits to your forked master and/or dev branches, it will throw an error that it can't sync it anymore since the HEAD is ahead of the upstream. In that case you can issue a one time reset to make your fork equal to the upstream again. After that the above script should work again. You can do this reset on your master and dev branches by running:
 
