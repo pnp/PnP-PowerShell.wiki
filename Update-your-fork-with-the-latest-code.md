@@ -46,3 +46,16 @@ git push origin dev
 ```
 
 This script assumes you have Visual Studio 2019 Enterprise installed on your environment. If you're using a different Visual Studio version, refer to the following Wikipedia article to [find the right MSBuild locations](https://en.wikipedia.org/wiki/MSBuild#Versions).
+
+In case you already have done commits to your forked master and/or dev branches, it will throw an error that it can't sync it anymore since the HEAD is ahead of the upstream. In that case you can issue a one time reset to make your fork equal to the upstream again. After that the above script should work again. You can do this reset by running:
+
+```
+git fetch upstream
+git checkout master
+git reset --hard upstream/master  
+git push origin master --force 
+
+git checkout dev
+git reset --hard upstream/dev
+git push origin dev --force 
+```
