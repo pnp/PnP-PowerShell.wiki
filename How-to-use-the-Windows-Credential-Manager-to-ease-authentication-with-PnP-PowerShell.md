@@ -18,6 +18,11 @@ There are two approaches you can use:
 
 ![](Images/credman2.png)
 
+You can also create the credential in PowerShell:
+```powershell
+Add-PnPStoredCredential -Name https://yourtenant.sharepoint.com -Username youraccount@yourtenant.onmicrosoft.com -Password (ConvertTo-SecureString -String "YourPassword" -AsPlainText -Force)
+```
+
 From that moment you can simply use the Connect-PnPOnline cmdlet to connect to your site as follows:
 
 ```powershell
@@ -36,17 +41,14 @@ Instead of entering a URL you can also enter -any- label in the URL field. From 
 Connect-PnPOnline -Url https://yourtenant.sharepoint.com -Credentials YourLabel
 ```
 
-### Using the Get-StoredCredential module
-In case you are using the **[Sharepoint Online powershell module][2]**:
+You can also use this method with the **[SharePoint Online PowerShell module][2]**:
 
--> Create the "labeled" credential token as described above.
-Install the following module in order to have access to "[Get-StoredCredential][3]" method
-
-    ```Install-Module -Name CredentialManager```
+-> Create the URL or Label credential token as described above.
 
 Call the function this way:
 
-    ```Connect-SPOService -Url $o365TenantAdmin -Credential $(Get-StoredCredential -Target [MyLabel])```
+```powershell
+Connect-SPOService -Url https://yourtenant-admin.sharepoint.com -Credential (Get-PnPStoredCredential -Name https://yourtenant.sharepoint.com -Type PSCredential)
+```
 
-  [2]: https://www.microsoft.com/es-es/download/details.aspx?id=35588
-  [3]: https://www.powershellgallery.com/packages/CredentialManager/2.0
+  [2]: https://www.powershellgallery.com/packages/Microsoft.Online.SharePoint.PowerShell
